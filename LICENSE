@@ -1,21 +1,65 @@
-Renkit - License
+RENKIT SOFTWARE LICENSE AGREEMENT (FREEWARE)
 
 Copyright (c) 2026 hks0987. All rights reserved.
 
-You may download, install and use Renkit for free, for personal or business use,
-and you may read the source code.
+This License Agreement ("Agreement") governs your download, installation, and
+use of the Renkit software, including any associated browser extensions,
+helpers, installers, updates, and documentation (collectively, the "Software"),
+developed and owned by hks0987 ("Author").
 
-You may NOT, without written permission from the author:
-  - copy, modify or redistribute the source code or the program, including
-    modified, rebranded or repackaged versions;
-  - sell or rent Renkit, or include it in another product;
-  - use the name "Renkit" or its logo for another project.
+By downloading, installing, or using the Software, you agree to be bound by the
+terms of this Agreement.
 
-If you send a suggestion, patch or pull request, you agree the author may use it
-in Renkit under these terms.
+1. GRANT OF LICENSE
+Subject to your compliance with this Agreement, the Author grants you a
+non-exclusive, non-transferable, revocable, royalty-free license to download,
+install, and use the Software solely for your own personal or internal business
+purposes, free of charge.
 
+2. RESTRICTIONS
+Except as expressly permitted by this Agreement or by prior written consent from
+the Author, you may NOT:
+  (a) copy, modify, adapt, translate, or create derivative works of the Software;
+  (b) reverse engineer, decompile, disassemble, or attempt to extract the source
+      code of the Software, except to the extent permitted by applicable law;
+  (c) redistribute, mirror, host, repackage, or rebrand the Software or any of
+      its installers or browser extensions;
+  (d) sell, rent, lease, sublicense, or include the Software in any other
+      product or commercial offering;
+  (e) use the "Renkit" name, logo, or related trademarks for any other project
+      or product without written permission.
+
+3. OWNERSHIP
+The Software is licensed, not sold. The Author retains all right, title, and
+interest in and to the Software, including all intellectual property rights.
+
+4. USER SUBMISSIONS & CONTRIBUTIONS
+If you submit bug reports, feature suggestions, patches, or other feedback
+("Contributions") to the Author, you grant the Author a perpetual, irrevocable,
+worldwide, royalty-free license to use, modify, and incorporate those
+Contributions into the Software under these terms without obligation or
+compensation to you.
+
+5. THIRD-PARTY SERVICES & COMPLIANCE
+The Software enables downloading files from third-party websites. You are solely
+responsible for ensuring that your use of the Software complies with applicable
+laws and the terms of service of any website or content provider you access.
+
+6. TERMINATION
+This Agreement is effective until terminated. Your rights under this Agreement
+will terminate automatically without notice if you fail to comply with any of
+its terms. Upon termination, you must cease all use of the Software and destroy
+all copies in your possession.
+
+7. DISCLAIMER OF WARRANTY
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. THE AUTHOR DOES NOT
+WARRANT THAT THE SOFTWARE WILL BE ERROR-FREE, UNINTERRUPTED, OR COMPATIBLE WITH
+ALL SYSTEMS OR WEBSITES.
+
+8. LIMITATION OF LIABILITY
+IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
+OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
