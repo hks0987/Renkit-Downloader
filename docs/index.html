@@ -7,52 +7,255 @@
   <meta name="description" content="Renkit is a free, modern download manager for Windows with multi-connection speed boosts, expired-link resume, dark/light themes, and a Chrome/Edge extension." />
   <meta name="keywords" content="Renkit, free download manager, IDM alternative, Windows download manager, resume expired download links, Chrome extension" />
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
+    :root {
+      --bg: #070b14;
+      --surface: rgba(20, 29, 47, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
-    .container { max-width: 820px; margin: 0 auto; }
-    header { text-align: center; padding: 3rem 0 2rem; }
-    h1 { font-size: 2.4rem; margin-bottom: 0.75rem; }
-    .subtitle { color: var(--muted); font-size: 1.15rem; margin-bottom: 2rem; }
-    .btn { display: inline-block; background: var(--accent); color: #0f172a; font-weight: 700; padding: 0.85rem 1.8rem; border-radius: 8px; text-decoration: none; margin: 0.4rem; }
-    .btn.secondary { background: transparent; color: var(--text); border: 1px solid #334155; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 2.5rem 0; }
-    .card { background: var(--card); padding: 1.25rem; border-radius: 10px; border: 1px solid #334155; }
-    .card h3 { color: var(--accent); margin-bottom: 0.4rem; font-size: 1.05rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 3rem; border-top: 1px solid #1e293b; padding-top: 1.5rem; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.12), transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 2.5rem 1rem 3rem;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-radius: 26px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.18);
+      margin-bottom: 1.5rem;
+    }
+
+    .logo-wrap img {
+      width: 84px;
+      height: 84px;
+      display: block;
+      border-radius: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 600px;
+      margin: 0 auto 2.2rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 0.9rem 1.85rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.28);
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn.secondary {
+      background: rgba(30, 41, 59, 0.65);
+      color: var(--text);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn.secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.1rem;
+      margin: 1rem 0 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      padding: 1.45rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .icon {
+      font-size: 1.35rem;
+      margin-bottom: 0.7rem;
+      display: inline-block;
+    }
+
+    .card h3 {
+      color: #f1f5f9;
+      margin-bottom: 0.45rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .highlight-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .highlight-bar p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .highlight-bar strong {
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
+      <div class="logo-wrap">
+        <img src="https://raw.githubusercontent.com/hks0987/Renkit/main/assets/renkit_256.png" alt="Renkit logo" />
+      </div>
+      <div>
+        <span class="badge">Free IDM Alternative</span>
+      </div>
       <h1>Renkit Download Manager</h1>
-      <p class="subtitle">A fast, free IDM alternative for Windows with multi-connection downloads, expired-link recovery, and a Chrome / Edge extension.</p>
-      <a class="btn" href="https://github.com/hks0987/Renkit-Downloader/releases/latest">Download v2.3.2 for Windows</a>
-      <a class="btn secondary" href="https://github.com/hks0987/Renkit-Downloader">View on GitHub</a>
+      <p class="subtitle">A fast, modern download manager for Windows with multi-connection speed boosts, expired-link recovery, and a lightweight Chrome & Edge extension.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/hks0987/Renkit-Dwonloader/releases/latest">Download for Windows</a>
+        <a class="btn secondary" href="https://github.com/hks0987-Downloader/Renkit">View on GitHub</a>
+      </div>
     </header>
 
     <div class="grid">
       <div class="card">
+        <span class="icon">🔄</span>
         <h3>Resume Expired Links</h3>
-        <p>When a temporary download link dies, paste a fresh URL and continue right where it stopped.</p>
+        <p>When a temporary download link dies, paste a fresh URL for the same file and continue right where it stopped.</p>
       </div>
       <div class="card">
+        <span class="icon">⚡</span>
         <h3>Multi-Connection Speed</h3>
-        <p>Parallel connections, pause/resume, queues, speed limits, and proxy support.</p>
+        <p>Parallel connections, pause/resume, queues, speed limits, and proxy support built for big files.</p>
       </div>
       <div class="card">
+        <span class="icon">🧩</span>
         <h3>Chrome & Edge Extension</h3>
-        <p>Intercepts downloads automatically with a lightweight background link catcher.</p>
+        <p>Automatically intercepts downloads with a tiny link catcher that only opens Renkit when needed.</p>
       </div>
       <div class="card">
-        <h3>Modern Dark & Light UI</h3>
-        <p>Clean card-based layout with custom accent colors and built-in ZIP integrity checks.</p>
+        <span class="icon">🎨</span>
+        <h3>Dark & Light Card UI</h3>
+        <p>Clean card-based interface with custom accent colors, instant search, and built-in ZIP integrity checks.</p>
       </div>
     </div>
 
+    <div class="highlight-bar">
+      <p><strong>100% Local & Private:</strong> No tracking, no telemetry, and no bloated background apps. Linux support is coming soon.</p>
+    </div>
+
     <footer>
-      <p>Made by hks0987 · Freeware for Windows · Linux support coming soon.</p>
+      <p>Made by <a href="https://github.com/hks0987">hks0987</a> · Freeware for Windows · <a href="https://github.com/hks0987/Renkit/releases/latest">Latest Releases</a></p>
     </footer>
   </div>
 </body>
